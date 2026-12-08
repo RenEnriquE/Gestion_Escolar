@@ -4,6 +4,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { supabase } from "./supabase.js";
 import Paseos from "./paseos.jsx";
+import Archivos from "./archivos.jsx";
 import Aprendo from "./aprendo/Aprendo.jsx";
 import { PermisosContext, crearPuede, CATALOGO } from "./aprendo/permisos.js";
 import * as XLSX from "xlsx";
@@ -214,6 +215,7 @@ const Icon = ({ name, size = 18, color = "currentColor" }) => {
     tag: <><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></>,
     survey: <><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></>,
     stats: <><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></>,
+    folder: <><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></>,
     menu: <><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></>,
     shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></>,
     search: <><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></>,
@@ -1618,11 +1620,12 @@ const NAV_ITEMS = [
   { id: "colaboraciones", label: "Colaboraciones",   icon: "tag"           },
   { id: "aprendo",      label: "¡Aprendo!",          icon: "stats"         },
   { id: "presupuestos", label: "Presupuestos",       icon: "tag", externo: "https://presupuestos-olive.vercel.app/?desde=gestion" }, // app aparte: se abre en otra pestaña
+  { id: "archivos",     label: "Archivos",           icon: "folder"        }, // solo administradores y directivos
   { id: "usuarios",     label: "Usuarios",           icon: "shield"        },
 ];
 
 // Secciones que se pueden mostrar/ocultar a los apoderados
-const NAV_SECCIONES = NAV_ITEMS.filter(n => !["usuarios", "presupuestos"].includes(n.id));
+const NAV_SECCIONES = NAV_ITEMS.filter(n => !["usuarios", "presupuestos", "archivos"].includes(n.id));
 
 // Página con la que entra cada perfil
 const paginaInicial = (rol) => rol === "collab" ? "colaboraciones" : rol === "alumno" ? "aprendo" : rol === "directivo" ? "actividades" : "dashboard";
@@ -1634,7 +1637,7 @@ const SEED_VISIBILITY = {
 };
 
 // Secciones que ve un directivo si el administrador no ha configurado otra cosa
-const DIRECTIVO_POR_DEFECTO = { actividades: true, aprendo: true, presupuestos: true };
+const DIRECTIVO_POR_DEFECTO = { actividades: true, aprendo: true, presupuestos: true, archivos: true };
 
 const Cargando = ({ texto = "Cargando..." }) => (
   <div style={{ minHeight: "100vh", background: PALETTE.bg, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 16 }}>
@@ -2061,7 +2064,7 @@ const Usuarios = ({ visibility, setVisibility, alumnos, miEmail, gruposCfg, setG
               </div>
               {filas.map((item, i) => {
                 const vVisible = visibility[item.id] ?? true;
-                const vFijo = item.id === "presupuestos" ? "No aplica" : item.id === "tipos" ? "No aplica" : item.id === "aprendo" ? "Siempre" : null;
+                const vFijo = item.id === "presupuestos" || item.id === "archivos" ? "No aplica" : item.id === "tipos" ? "No aplica" : item.id === "aprendo" ? "Siempre" : null;
                 return (
                   <div key={item.id} style={{ display: "grid", gridTemplateColumns: "1fr 90px 90px", gap: 8, alignItems: "center", padding: "12px 20px", borderBottom: i < filas.length - 1 ? `1px solid ${PALETTE.border}` : "none" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -3062,7 +3065,7 @@ export default function App() {
     if (isCollab) return item.id === "colaboraciones"; // collab only sees colaboraciones
     // Directivo: solo lectura; las secciones las define el administrador en Usuarios → Secciones visibles
     if (isDirectivo) return item.id !== "usuarios" && (visibility.directivo?.[item.id] ?? DIRECTIVO_POR_DEFECTO[item.id] ?? false);
-    if (item.id === "usuarios" || item.id === "tipos" || item.id === "presupuestos") return false;
+    if (item.id === "usuarios" || item.id === "tipos" || item.id === "presupuestos" || item.id === "archivos") return false;
     if (user.rol === "alumno") return item.id === "aprendo";
     if (item.id === "aprendo") return true;
     return visibility[item.id] !== false;
@@ -3093,6 +3096,7 @@ export default function App() {
       case "ficha":         return <Fichas alumnos={alumnos} setAlumnos={setAlumnos} isAdmin={isAdmin} actividades={actividades} participacion={participacion} creditosManuales={creditosManuales} setCreditosManuales={setCreditosManuales} paseos={paseos} setPaseos={actualizarPaseos} />;
       case "colaboraciones": return <Colaboraciones alumnos={alumnosCurso} colaboraciones={colaboraciones} setColaboraciones={setColaboraciones} isAdmin={isAdmin} />;
       case "aprendo":       return <PermisosContext.Provider value={{ puede: crearPuede(user.rol, user.grupos, gruposCfg), email: user.email, alumId: user.alumId, esAdmin: isAdmin, alumnos }}><Aprendo /></PermisosContext.Provider>;
+      case "archivos":      return (isAdmin || isDirectivo) ? <Archivos supabase={supabase} user={user} ui={{ PALETTE, Btn, Input, Modal }} /> : null;
       case "usuarios":      return <Usuarios visibility={visibility} setVisibility={setVisibility} alumnos={alumnos} miEmail={user.email} gruposCfg={gruposCfg} setGruposCfg={setGruposCfg} />;
       default: return null;
     }
