@@ -4,6 +4,7 @@ import EcuacionesJuego from "./EcuacionesJuego.jsx";
 import EcuacionesRepaso from "./EcuacionesRepaso.jsx";
 import { MODOS } from "./divisionData.js";
 import { MODOS as MODOS_EP, GRUPOS as GRUPOS_EP } from "./ecuacionesData.js";
+import MateGeneral from "./MateGeneral.jsx";
 import { usePermisos } from "../permisos.js";
 
 // Matemáticas se organiza por unidades. Cada actividad usa el id "mate.<id>" para los permisos.
@@ -47,9 +48,12 @@ export default function Mate({ onVolver }) {
   const { puede } = usePermisos();
   const visiblesDe = (u) => u.actividades.filter(a => puede("mate." + a.id));
   const unidadesVisibles = UNIDADES.filter(u => visiblesDe(u).length > 0);
+  const hayGeneral = puede("mate.general");   // Prueba general: mezcla todas las unidades
   // Si solo hay una unidad disponible, se entra directo a ella
-  const uActiva = UNIDADES.find(u => u.id === unidad) || (unidadesVisibles.length === 1 ? unidadesVisibles[0] : null);
+  const uActiva = UNIDADES.find(u => u.id === unidad) || (unidadesVisibles.length === 1 && !hayGeneral ? unidadesVisibles[0] : null);
   const volverAct = () => setActividad(null);
+
+  if (unidad === "general" && hayGeneral) return <MateGeneral onVolver={() => setUnidad(null)} />;
 
   if (uActiva && actividad) {
     const act = uActiva.actividades.find(a => a.id === actividad);
@@ -61,7 +65,7 @@ export default function Mate({ onVolver }) {
   // ── Actividades de una unidad ──────────────────────────────────────────────
   if (uActiva) {
     const visibles = visiblesDe(uActiva);
-    const solaUnidad = unidadesVisibles.length === 1;
+    const solaUnidad = unidadesVisibles.length === 1 && !hayGeneral;
     return (
       <div style={{ maxWidth: 600, margin: "0 auto", padding: "4px 0" }}>
         <Atras onClick={solaUnidad ? onVolver : () => setUnidad(null)} texto={solaUnidad ? "← Volver a asignaturas" : "← Volver a unidades"} />
@@ -98,8 +102,9 @@ export default function Mate({ onVolver }) {
         <div style={{ color: "#475569", fontSize: 13, marginTop: 4 }}>Elige una unidad</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {unidadesVisibles.length === 0 && <div style={{ color: "#475569", fontSize: 14, textAlign: "center", padding: 20 }}>Aún no hay actividades habilitadas para ti en esta asignatura.</div>}
+        {unidadesVisibles.length === 0 && !hayGeneral && <div style={{ color: "#475569", fontSize: 14, textAlign: "center", padding: 20 }}>Aún no hay actividades habilitadas para ti en esta asignatura.</div>}
         {unidadesVisibles.map(u => <Tarjeta key={u.id} act={u} onClick={() => setUnidad(u.id)} />)}
+        {hayGeneral && <Tarjeta act={{ label: "Prueba general", emoji: "🎓", desc: "20 preguntas al azar de todas las unidades", color: "#ef4444" }} onClick={() => setUnidad("general")} />}
       </div>
     </div>
   );

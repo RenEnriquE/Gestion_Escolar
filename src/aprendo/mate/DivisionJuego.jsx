@@ -34,7 +34,7 @@ const Volver = ({ onClick, texto }) => (
 );
 
 // Problema: datos (números) en rojo y pregunta en azul, como pide la guía
-const Problema = ({ texto }) => {
+export const Problema = ({ texto }) => {
   const i = texto.lastIndexOf("¿");
   const datos = i >= 0 ? texto.slice(0, i) : texto;
   const pregunta = i >= 0 ? texto.slice(i) : "";
@@ -52,7 +52,7 @@ const Caja = ({ children, tam = 20 }) => (
   </div>
 );
 
-const Visual = ({ v, revelar }) => {
+export const Visual = ({ v, revelar }) => {
   if (!v) return null;
   if (v.tipo === "resta") {
     return (
