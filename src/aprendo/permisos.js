@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { UNIDADES as UNID4, TIPOS_ACT as TIPOS4, actId as actId4 } from "./ingles4/engine.js";
 
 // Catálogo de contenidos de ¡Aprendo! que se pueden habilitar/deshabilitar por grupo.
 // Al agregar una asignatura o actividad nueva, súmala aquí (el id debe coincidir con el usado en su archivo).
@@ -6,6 +7,7 @@ export const CATALOGO = [
   {
     id: "mate", label: "Matemáticas", emoji: "➗",
     actividades: [
+      { id: "mate.general",      label: "Prueba general (Divisiones + Ecuaciones y Patrones)" },
       { id: "mate.eq_repaso",     label: "Ecuaciones y Patrones · Ecuaciones: Repasa la materia" },
       { id: "mate.eq_incognita",  label: "Ecuaciones y Patrones · Ecuaciones: Encuentra la incógnita" },
       { id: "mate.eq_balanza",    label: "Ecuaciones y Patrones · Ecuaciones: La balanza" },
@@ -68,6 +70,7 @@ export const CATALOGO = [
   {
     id: "ingles", label: "Inglés", emoji: "🌎",
     actividades: [
+      { id: "ingles.general",         label: "Prueba general (Unit 4 + Unit 5)" },
       { id: "ingles.unit5ensayo",    label: "Unit 5: Ensayo de la prueba" },
       { id: "ingles.unit5",          label: "Unit 5: Vocabulario" },
       { id: "ingles.unit5fotos",     label: "Unit 5: Mira y responde" },
@@ -77,6 +80,14 @@ export const CATALOGO = [
       { id: "ingles.unit4",          label: "Unit 4: Vocabulario" },
       { id: "ingles.unit4oraciones", label: "Unit 4: Complete the sentence" },
       { id: "ingles.refuerzo",       label: "Unit 4: Reforzar mis errores" },
+    ],
+  },
+  {
+    id: "ingles4", label: "Inglés · 4° Básico", emoji: "🌎",
+    actividades: [
+      ...UNID4.flatMap(u => TIPOS4.map(t => ({ id: actId4(u.id, t.id), label: `Unit ${u.n} ${u.titulo}: ${t.label}` }))),
+      { id: "ingles4.general",  label: "Prueba general (6 unidades)" },
+      { id: "ingles4.refuerzo", label: "Reforzar mis errores" },
     ],
   },
 ];

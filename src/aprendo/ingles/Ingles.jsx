@@ -5,14 +5,18 @@ import Unit4Refuerzo from "./Unit4Refuerzo.jsx";
 import Unit5Vocabulario from "./Unit5Vocabulario.jsx";
 import Unit5Practica from "./Unit5Practica.jsx";
 import Unit5Refuerzo from "./Unit5Refuerzo.jsx";
+import QuizU5 from "./QuizU5.jsx";
+import { generarGeneral3 } from "./general3.js";
 import { usePermisos } from "../permisos.js";
 
 const UNIDADES = [
+  { id: "G", titulo: "Todas las unidades", emoji: "🎓" },
   { id: "5", titulo: "Unit 5 · Transport", emoji: "🚌" },
   { id: "4", titulo: "Unit 4 · Wild Animals", emoji: "🦁" },
 ];
 
 const ACTIVIDADES = [
+  { id: "general", unidad: "G", label: "Prueba general", emoji: "🎓", desc: "Preguntas al azar de la Unit 4 y la Unit 5", color: "#ef4444" },
   { id: "unit5ensayo", unidad: "5", label: "Unit 5: Ensayo de la prueba", emoji: "📝", desc: "Preguntas mezcladas, como en la prueba", color: "#ef4444" },
   { id: "unit5", unidad: "5", label: "Unit 5: Vocabulario", emoji: "🚌", desc: "Medios de transporte, números, partes y más", color: "#0ea5e9" },
   { id: "unit5fotos", unidad: "5", label: "Unit 5: Mira y responde", emoji: "📸", desc: "Fotos de transportes: What is it? Is it…?", color: "#14b8a6" },
@@ -50,6 +54,7 @@ export default function Ingles({ onVolver }) {
   const { puede } = usePermisos();
   const visibles = ACTIVIDADES.filter(a => puede("ingles." + a.id));
 
+  if (actividad === "general") return <QuizU5 generar={generarGeneral3} onVolver={() => setActividad(null)} />;
   if (actividad === "unit4") return <Unit4Vocabulario onVolver={() => setActividad(null)} />;
   if (actividad === "unit4oraciones") return <Unit4Oraciones onVolver={() => setActividad(null)} />;
   if (actividad === "refuerzo") return <Unit4Refuerzo onVolver={() => setActividad(null)} />;
