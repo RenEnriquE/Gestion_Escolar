@@ -3,6 +3,7 @@ import { VOCAB } from "./ingles/unit4Data.js";
 import { INICIO } from "./ingles/unit4Oraciones.js";
 import { respuestaCorrecta5 } from "./ingles/unit5Data.js";
 import { respuestaCorrecta4, UNIDADES as UNID4, TIPOS_ACT as TIPOS4, actId as actId4 } from "./ingles4/engine.js";
+import { respuestaCorrectaH4, UNIDADES as UNIDH4, TIPOS_ACT as TIPOSH4, actId as actIdH4 } from "./historia4/engine.js";
 import { construir as construirDivision } from "./mate/divisionData.js";
 import { construir as construirEcuaciones } from "./mate/ecuacionesData.js";
 import { construir as construirPlantas } from "./ciencias/plantasData.js";
@@ -22,6 +23,7 @@ const respuestaCorrecta = (item) => {
   if (item.startsWith("c:")) return construirPlantas(item)?.solucion || null;
   if (item.startsWith("m:")) { const p = item.split(":"); return p[2] || null; }
   if (item.startsWith("i4:")) return respuestaCorrecta4(item);
+  if (item.startsWith("h4:")) return respuestaCorrectaH4(item);
   return null;
 };
 
@@ -41,6 +43,8 @@ const ACTIVIDADES = [
   { id: "ingles.general", label: "Inglés · Prueba general (Unit 4 + Unit 5)" },
   ...UNID4.flatMap(u => TIPOS4.map(t => ({ id: actId4(u.id, t.id), label: `Inglés 4° · Unit ${u.n}: ${t.label}` }))),
   { id: "ingles4.general", label: "Inglés 4° · Prueba general" },
+  ...UNIDH4.flatMap(u => TIPOSH4.map(t => ({ id: actIdH4(u.id, t.id), label: `Historia 4° · Unidad ${u.n}: ${t.label}` }))),
+  { id: "historia4.general", label: "Historia 4° · Prueba general" },
   { id: "mate.general", label: "Matemáticas · Prueba general" },
   { id: "lenguaje.efrain", label: "Lenguaje · Efraín en La Vega" },
   { id: "matematicas.cuadricula", label: "Hab. Matemáticas · Encuentra la casilla" },
@@ -84,6 +88,7 @@ const ASIGNATURAS = [
   { id: "total", label: "Total" },
   { id: "ingles", label: "Inglés" },
   { id: "ingles4", label: "Inglés 4°" },
+  { id: "historia4", label: "Historia 4°" },
   { id: "lenguaje", label: "Lenguaje" },
   { id: "mate", label: "Matemáticas" },
   { id: "matematicas", label: "Hab. Matemáticas" },
@@ -123,8 +128,8 @@ const selectStyle = { background: "#0f172a", color: "white", border: `1px solid 
 const GAP_SESION = 30 * 60 * 1000;
 const SEM_VENT = 12;   // semanas máximas para los promedios semanales
 const fmt1 = (n) => (Math.round(n * 10) / 10).toString().replace(".", ",");
-const NOMBRE_ASIG = { ingles: "Inglés", ingles4: "Inglés 4°", lenguaje: "Lenguaje", mate: "Matemáticas", matematicas: "Hab. Matemáticas", ciencias: "Ciencias Naturales" };
-const ASIGS = ["ingles", "ingles4", "lenguaje", "mate", "matematicas", "ciencias"];
+const NOMBRE_ASIG = { ingles: "Inglés", ingles4: "Inglés 4°", historia4: "Historia 4°", lenguaje: "Lenguaje", mate: "Matemáticas", matematicas: "Hab. Matemáticas", ciencias: "Ciencias Naturales" };
+const ASIGS = ["ingles", "ingles4", "historia4", "lenguaje", "mate", "matematicas", "ciencias"];
 // Tiempo estimado: suma de los intervalos entre respuestas seguidas (máx. 2 min por pregunta) + 15 s por sesión
 const MS_INI = 15 * 1000, MS_MAX = 2 * 60 * 1000;
 // Alerta de baja sostenida: las últimas N sesiones (con al menos MIN_RESP respuestas) de una asignatura bajo el umbral

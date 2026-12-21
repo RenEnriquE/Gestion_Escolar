@@ -150,6 +150,14 @@ export default function QuizU5({ generar, inicial, refuerzo = false, onSalir, on
         </div>
       </div>
 
+      {q.contexto && (
+        <div style={{ background: "#0f172a", border: "1px solid #334155", borderRadius: 14, padding: "12px 16px", marginBottom: 12 }}>
+          <div style={{ color: "#fbbf24", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1, marginBottom: 6 }}>📖 {q.contexto.titulo}</div>
+          <div style={{ color: "#e2e8f0", fontSize: 15.5, lineHeight: 1.55 }}>{q.contexto.texto}</div>
+          <button onClick={() => hablar(q.contexto.texto)} style={{ marginTop: 6, background: "none", border: "none", cursor: "pointer", color: "#94a3b8", fontSize: 13 }}>🔊 Escuchar el texto</button>
+        </div>
+      )}
+
       <div style={{ background: card, border: `2px solid ${azul}`, borderRadius: 16, padding: "20px 18px", textAlign: "center", marginBottom: 14 }}>
         {q.foto
           ? <img src={q.foto} alt="" style={{ width: "100%", maxWidth: 340, height: 210, objectFit: "cover", borderRadius: 12, marginBottom: 10, display: "block", marginLeft: "auto", marginRight: "auto" }} />

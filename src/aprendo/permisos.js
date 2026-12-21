@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { UNIDADES as UNID4, TIPOS_ACT as TIPOS4, actId as actId4 } from "./ingles4/engine.js";
+import { UNIDADES as UNIDH4, TIPOS_ACT as TIPOSH4, actId as actIdH4 } from "./historia4/engine.js";
 
 // Catálogo de contenidos de ¡Aprendo! que se pueden habilitar/deshabilitar por grupo.
 // Al agregar una asignatura o actividad nueva, súmala aquí (el id debe coincidir con el usado en su archivo).
@@ -88,6 +89,14 @@ export const CATALOGO = [
       ...UNID4.flatMap(u => TIPOS4.map(t => ({ id: actId4(u.id, t.id), label: `Unit ${u.n} ${u.titulo}: ${t.label}` }))),
       { id: "ingles4.general",  label: "Prueba general (6 unidades)" },
       { id: "ingles4.refuerzo", label: "Reforzar mis errores" },
+    ],
+  },
+  {
+    id: "historia4", label: "Historia y Geografía · 4° Básico", emoji: "🏛️",
+    actividades: [
+      ...UNIDH4.flatMap(u => TIPOSH4.map(t => ({ id: actIdH4(u.id, t.id), label: `Unidad ${u.n} ${u.corto}: ${t.label}` }))),
+      { id: "historia4.general",  label: "Prueba general (4 unidades)" },
+      { id: "historia4.refuerzo", label: "Reforzar mis errores" },
     ],
   },
 ];
