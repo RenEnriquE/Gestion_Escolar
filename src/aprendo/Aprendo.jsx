@@ -3,6 +3,7 @@ import Matematicas from "./matematicas/Matematicas.jsx";
 import Mate from "./mate/Mate.jsx";
 import Ingles from "./ingles/Ingles.jsx";
 import Ingles4 from "./ingles4/Ingles4.jsx";
+import Historia4 from "./historia4/Historia4.jsx";
 import Lenguaje from "./lenguaje/Lenguaje.jsx";
 import Ciencias from "./ciencias/Ciencias.jsx";
 import { usePermisos } from "./permisos.js";
@@ -22,7 +23,7 @@ const ASIGNATURAS = [
   { id: "mate4",       label: "Matemáticas",             emoji: "➗", color: "#0ea5e9", activo: false },
   { id: "lenguaje4",   label: "Lenguaje y Comunicación", emoji: "📖", color: "#8b5cf6", activo: false },
   { id: "ciencias4",   label: "Ciencias Naturales",      emoji: "🔬", color: "#84cc16", activo: false },
-  { id: "historia4",   label: "Historia",                emoji: "🏛️", color: "#f59e0b", activo: false },
+  { id: "historia4",   label: "Historia y Geografía",    emoji: "🏛️", color: "#f59e0b", activo: true  },
 ];
 
 const CLAVE_CURSO = "aprendo_curso";
@@ -48,6 +49,7 @@ export default function Aprendo() {
   if (asignatura === "matematicas") return <Matematicas onVolver={volver} />;
   if (asignatura === "ingles") return <Ingles onVolver={volver} />;
   if (asignatura === "ingles4") return <Ingles4 onVolver={volver} />;
+  if (asignatura === "historia4") return <Historia4 onVolver={volver} />;
   if (asignatura === "ciencias") return <Ciencias onVolver={volver} />;
   if (asignatura === "lenguaje") return <Lenguaje onVolver={volver} />;
   if (asignatura === "reporte" && esAdmin) return <Reporte onVolver={volver} />;

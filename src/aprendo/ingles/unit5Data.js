@@ -421,11 +421,23 @@ export const preguntaFrase = (f) => ({
   etiqueta: rellenar(f.texto, f.correcta), explicacion: f.es,
 });
 
+// Textos de apoyo (redacción original, basada en los temas de la guía) que se muestran sobre las preguntas de lectura,
+// para que cada pregunta se entienda sin tener el libro a mano. Clave = parte del caption antes de " · True".
+export const CONTEXTOS5 = {
+  "Story · The lighthouse!": { titulo: "The lighthouse!", texto: "Amy and Jamie take the bus to an old lighthouse. At night, the light of the lighthouse helps the ships. Then a boat has a problem! The boat is very slow, so Amy and Jamie go to the boat by helicopter. The helicopter is very fast!" },
+  "Steven's text": { titulo: "Steven's message", texto: "Hi! I'm Steven. Today I'm going to talk about means of transport. My favorite is my bike. It's small and fast, and when I ride it, I can feel the wind on my face! But I must always wear a helmet. I don't like the bus very much. It is very noisy, there are many people on it and it is too slow." },
+  "Lola's text": { titulo: "Lola's dream vehicle", texto: "Hello! I'm Lola and I have a great idea: a new means of transport that is good for our planet. It is land transport. My dream vehicle is fast, big and safe. It has four big wheels and one strong engine. It uses solar panels for energy, so it doesn't use gasoline and it doesn't contaminate the environment. It helps our planet!" },
+  "London": { titulo: "Transport in London", texto: "London is a big city. People travel by bus, bike, car, taxi and subway. The London subway is called the Tube. There are red double-decker buses with two floors." },
+  "Amsterdam": { titulo: "Transport in Amsterdam", texto: "Amsterdam is a city with many canals and many bikes. There are more bikes than people! Everybody rides a bike to school and to work." },
+  "Venice": { titulo: "Transport in Venice", texto: "Venice is a special city. There are no roads in Venice, only canals. People move around by boat. Gondolas are small, traditional boats." },
+};
+const contextoDe = (caption) => CONTEXTOS5[caption.split(" · True")[0]] || null;
+
 export const preguntaLectura = (l) => ({
   key: "r:" + l.id, act: ACT_LECT, tipo: "lectura",
-  emoji: l.emoji, caption: l.caption,
+  emoji: l.emoji, caption: l.caption, contexto: contextoDe(l.caption),
   lineas: [l.texto], habla: l.texto.includes("___") ? l.texto.replace("___", l.correcta) : (l.vf ? l.texto : `${l.texto} ${l.correcta}`), hablaAlElegir: false,
-  consigna: l.vf ? "¿Verdadero o falso?" : (l.texto.includes("___") ? "Completa la oración" : "Elige la respuesta correcta"),
+  consigna: contextoDe(l.caption) ? (l.vf ? "Lee el texto. ¿Verdadero o falso?" : (l.texto.includes("___") ? "Lee el texto y completa la oración" : "Lee el texto y elige la respuesta correcta")) : (l.vf ? "¿Verdadero o falso?" : (l.texto.includes("___") ? "Completa la oración" : "Elige la respuesta correcta")),
   opciones: l.vf ? ["True", "False"] : barajar([l.correcta, ...l.incorrectas]), fijo: l.vf, correcta: l.correcta,
   etiqueta: l.texto + " → " + l.correcta, explicacion: l.es,
 });

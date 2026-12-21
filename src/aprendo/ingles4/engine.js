@@ -80,7 +80,8 @@ function distractoresVocab(u, v, idx, n = 3) {
 const base = (u, tipo, id) => ({ key: `i4:${u.id}:${tipo}:${id}`, unidad: u.id, color: u.color });
 
 function qVocab(u, v) {
-  const dir = emojiUnico(u, v) ? ["en-es", "es-en", "emoji-en"][Math.floor(Math.random() * 3)] : (Math.random() < 0.5 ? "en-es" : "es-en");
+  // Siempre con el significado en español a la vista: un dibujo solo puede ser ambiguo (flower / garden)
+  const dir = Math.random() < 0.5 ? "en-es" : "es-en";
   const b = base(u, "v", v[0]);
   const comun = { ...b, tipo: "mc", act: actId(u.id, "vocab"), etiqueta: `${v[0]} = ${v[1]}`, solucion: `${v[0]} = ${v[1]}`, habla: v[0], explicacion: `${v[0]} = ${v[1]}` };
   if (dir === "en-es") return { ...comun, enunciado: v[0], grande: true, consigna: "¿Qué significa en español?", emoji: v[2], opciones: barajar([v[1], ...distractoresVocab(u, v, 1)]), correcta: v[1] };
@@ -89,14 +90,12 @@ function qVocab(u, v) {
 }
 
 function qEscribe(u, v) {
-  const modos = ["es", "dictado"];
-  if (emojiUnico(u, v)) modos.push("imagen", "imagen");
+  const modos = ["es", "es", "dictado"];
   const modo = modos[Math.floor(Math.random() * modos.length)];
   const b = base(u, "w", v[0]);
   const comun = { ...b, tipo: "escribe", act: actId(u.id, "escribe"), etiqueta: `${v[0]} = ${v[1]}`, solucion: v[0], aceptadas: [v[0]], habla: v[0], explicacion: `${v[0]} = ${v[1]}` };
-  if (modo === "imagen") return { ...comun, emoji: v[2], enunciado: "", consigna: "Look and write the word in English. Mira y escribe la palabra en inglés." };
   if (modo === "dictado") return { ...comun, escucha: true, pistaEs: v[1], enunciado: "", consigna: "Listen and write what you hear. Escucha y escribe lo que oyes." };
-  return { ...comun, enunciado: v[1], grande: true, consigna: "Escribe esta palabra en inglés" };
+  return { ...comun, emoji: v[2], enunciado: v[1], grande: true, consigna: "Escribe en inglés lo que significa (puede ser una palabra o una frase corta)" };
 }
 
 const rellenar = (t, r) => t.replace("___", r);
